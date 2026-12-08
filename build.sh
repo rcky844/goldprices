@@ -59,7 +59,7 @@ echo "==> linking resources and manifest"
     -A assets \
     --java "$BUILD/gen" \
     --min-sdk-version 14 \
-    --target-sdk-version 24 \
+    --target-sdk-version 36 \
     --version-code 1 \
     --version-name 1.0 \
     --no-auto-version
@@ -135,7 +135,7 @@ fi
 
 echo
 echo "Built: $APK ($(du -h "$APK" | cut -f1))"
-echo "Min SDK 14, target SDK 24, v1+v2 signed."
+echo "Min SDK 14, target SDK 36, v1+v2 signed."
 
 if [ "${1:-}" = "install" ] || [ "${1:-}" = "run" ]; then
     "$ADB" install -r "$APK"

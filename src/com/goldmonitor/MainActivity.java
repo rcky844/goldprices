@@ -15,7 +15,9 @@ import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.Button;
+import android.widget.ScrollView;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -69,6 +71,8 @@ public final class MainActivity extends Activity {
     private LinearLayout silverPerformance;
     private ProgressBar progress;
     private Button refreshButton;
+    private LinearLayout contentRoot;
+    private ScrollView scrollView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,6 +121,35 @@ public final class MainActivity extends Activity {
         silverPerformance = (LinearLayout) findViewById(R.id.silver_performance);
         progress = (ProgressBar) findViewById(R.id.progress);
         refreshButton = (Button) findViewById(R.id.btn_refresh);
+        contentRoot = (LinearLayout) findViewById(R.id.content_root);
+        scrollView = (ScrollView) findViewById(R.id.scroll_view);
+        setupWindowInsets();
+    }
+
+    private void setupWindowInsets() {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            final float density = getResources().getDisplayMetrics().density;
+            final int defaultHorizontalPaddingPx = (int) (12 * density + 0.5f);
+            final int defaultTopPaddingPx = (int) (12 * density + 0.5f);
+            final int defaultBottomPaddingPx = (int) (20 * density + 0.5f);
+
+            scrollView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                    android.graphics.Insets systemInsets = insets.getInsets(
+                            WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                    );
+
+                    int newLeft = Math.max(defaultHorizontalPaddingPx, systemInsets.left + defaultHorizontalPaddingPx);
+                    int newRight = Math.max(defaultHorizontalPaddingPx, systemInsets.right + defaultHorizontalPaddingPx);
+                    int newTop = Math.max(defaultTopPaddingPx, systemInsets.top + defaultTopPaddingPx);
+                    int newBottom = Math.max(defaultBottomPaddingPx, systemInsets.bottom + defaultBottomPaddingPx);
+
+                    contentRoot.setPadding(newLeft, newTop, newRight, newBottom);
+                    return WindowInsets.CONSUMED;
+                }
+            });
+        }
     }
 
     @Override
